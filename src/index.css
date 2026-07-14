@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #FAF8F5; /* Luxurious warm off-white (pizza flour/dough canvas) */
+  --bg-panel: #FFFFFF; /* Pure clean card white */
+  --bg-subtle: #F1EFE9; /* Warm stone-oven grey/cream accent */
+  --text-main: #18181B; /* Premium high-contrast text close to #18181B, avoiding absolute black */
+  --text-secondary: #52525B; /* Sophisticated gray for secondary/body text */
+  --border-main: #E5E2DA; /* Delicate warm border divider */
+  --shadow-color: rgba(40, 36, 30, 0.04);
+  --shadow-interactive: rgba(40, 36, 30, 0.08);
+}
+
+.dark {
+  --bg-primary: #000000; /* Pure Black as requested by brand book */
+  --bg-panel: #0D0D0E; /* Dark elegant panel */
+  --bg-subtle: #161618; /* Dark subtle */
+  --text-main: #FAFAFA; /* Soft clean white */
+  --text-secondary: #A1A1AA; /* Muted supporting text for maximum legibility */
+  --border-main: #222224; /* Minimal dark border */
+  --shadow-color: rgba(0, 0, 0, 0.8);
+  --shadow-interactive: rgba(0, 0, 0, 0.6);
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", sans-serif;
+  --font-serif: "IBM Plex Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base style overwrite for elegant Italian-Brazilian feel with full theme transition */
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 18px; /* Corpo do texto: IBM Plex Sans 400 - 18px */
+    line-height: 1.7; /* line-height entre 1.6 e 1.8 para os parágrafos */
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.15; /* line-height entre 1.1 e 1.2 para os títulos */
+    color: var(--text-main);
+  }
+}
+
+/* Dynamic theme based layout utilities */
+.bg-theme-primary {
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+.bg-theme-panel {
+  background-color: var(--bg-panel);
+  transition: background-color 0.3s ease;
+}
+.bg-theme-subtle {
+  background-color: var(--bg-subtle);
+  transition: background-color 0.3s ease;
+}
+.text-theme-main {
+  color: var(--text-main);
+  transition: color 0.3s ease;
+}
+.text-theme-secondary {
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+.border-theme-main {
+  border-color: var(--border-main);
+  transition: border-color 0.3s ease;
+}
+
+/* Custom premium styling utilities for prestigious theme */
+.italian-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-main);
+  box-shadow: 0 4px 20px -2px var(--shadow-color), 0 2px 6px -1px var(--shadow-color);
+  position: relative;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Classic Italian dual border styling like gourmet premium packaging */
+.gourmet-border {
+  position: relative;
+}
+
+.gourmet-border::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px solid var(--border-main);
+  pointer-events: none;
+  border-radius: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.italian-card-interactive {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-main);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow-interactive);
+}
+
+.italian-card-interactive::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px dashed var(--border-main);
+  pointer-events: none;
+  border-radius: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.italian-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: #FD9F23; /* Brand Laranja */
+  box-shadow: 0 12px 24px -4px rgba(253, 159, 35, 0.15), 0 4px 12px -2px var(--shadow-interactive);
+}
+
+.italian-card-interactive:hover::after {
+  border-color: rgba(255, 222, 89, 0.4); /* Brand Amarelo */
+}
+
+.italian-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FD9F23; /* Brand Laranja */
+  color: #000000; /* Rich contrast on brand colors */
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(253, 159, 35, 0.2);
+}
+
+.italy-strip {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(to right, #FFDE59 33.3%, #FD9F23 33.3%, #FD9F23 66.6%, #000000 66.6%);
+}
+
+.vintage-stamp {
+  background-image: radial-gradient(circle, transparent 70%, #FAF8F5 70%);
+  background-size: 12px 12px;
+}
+
+.glow-subtle {
+  box-shadow: 0 10px 30px -10px rgba(30, 26, 21, 0.05);
+}
+
+/* Webkit Scrollbar adaptations to warm palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5EFEB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CECE;
+  border: 2px solid #F5EFEB;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4B2B2;
+}

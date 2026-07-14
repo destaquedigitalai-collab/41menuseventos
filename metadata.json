@@ -1,0 +1,6 @@
+{
+  "name": "41 Menus - Proposta Comercial Premium",
+  "description": "Apresentação comercial interativa de alto padrão para a 41 Menus, incluindo simulador de orçamento para eventos e especificações completas de Canva/Figma para o Diretor de Arte.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
